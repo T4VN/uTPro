@@ -28,7 +28,7 @@ Thank you for your interest in contributing to **uTPro - Umbraco Turbo Pro**!
 
 ## Questions & Support
 
-- Email: [thientu@t4vn.com](mailto:thientu@t4vn.com)
+- Email: [support@t4vn.com](mailto:support@t4vn.com)
 - Website: [t4vn.com](https://t4vn.com)
 
 **SPECIAL:** We also offer a **LOW COST premium** version for those who want exclusive customization tailored to their personal style. Your support means a lot to us!

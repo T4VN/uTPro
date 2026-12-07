@@ -64,7 +64,7 @@ Full documentation at **[docs.utpro.dev](https://docs.utpro.dev)**
 
 ## Contact
 
-- 📧 [thientu@t4vn.com](mailto:thientu@t4vn.com)
+- 📧 [support@t4vn.com](mailto:support@t4vn.com)
 - 🌐 [t4vn.com](https://t4vn.com)
 
 ---

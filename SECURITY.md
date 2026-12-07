@@ -25,7 +25,7 @@ uTPro includes the following security hardening out of the box:
 
 If you discover a security vulnerability, please report it responsibly:
 
-- Email: [thientu@t4vn.com](mailto:thientu@t4vn.com)
+- Email: [support@t4vn.com](mailto:support@t4vn.com)
 - GitHub Issues: [uTPro Issues](https://github.com/T4VN/uTPro/issues) (use "security" label)
 
 We aim to respond within 48 hours of receiving your report.
