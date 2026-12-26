@@ -296,10 +296,15 @@ namespace uTPro.Foundation.Middleware
 
             if (parts.Length > 0)
             {
-                // Match domain by segment (use Equals on trimmed name for accuracy)
-                cul = domains.FirstOrDefault(x =>
-                    x.Name.Trim('/').Equals(parts[0], StringComparison.OrdinalIgnoreCase)
-                    || x.Name.Contains(parts[0], StringComparison.OrdinalIgnoreCase));
+                // Match on the domain's path only: a substring match let "/pro" hit the host "utpro.dev".
+                cul = domains
+                    .Select(x => (Domain: x, Path: GetDomainPathSegments(x)))
+                    .Where(x => x.Path.Length > 0
+                        && x.Path.Length <= parts.Length
+                        && x.Path.SequenceEqual(parts.Take(x.Path.Length), StringComparer.OrdinalIgnoreCase))
+                    .OrderByDescending(x => x.Path.Length)
+                    .Select(x => x.Domain)
+                    .FirstOrDefault();
                 if (cul != null)
                     isRedirect = false;
             }
@@ -417,6 +422,22 @@ namespace uTPro.Foundation.Middleware
                 && uri.IsAbsoluteUri)
                 return uri.Host;
             return string.Empty;
+        }
+
+        /// <summary>
+        /// Gets the path segments of a domain name: "host/vi", "https://host/vi/" and "/vi" all give ["vi"].
+        /// </summary>
+        /// <param name="domain">The domain whose path is read.</param>
+        /// <returns>The path segments, or an empty array when the domain is a bare host.</returns>
+        private static string[] GetDomainPathSegments(Umbraco.Cms.Core.Routing.Domain domain)
+        {
+            var name = domain.Name;
+            var schemeEnd = name.IndexOf("://", StringComparison.Ordinal);
+            if (schemeEnd >= 0)
+                name = name[(schemeEnd + 3)..];
+
+            var pathStart = name.IndexOf('/', StringComparison.Ordinal);
+            return pathStart < 0 ? [] : name[pathStart..].Split('/', StringSplitOptions.RemoveEmptyEntries);
         }
 
         /// <summary>

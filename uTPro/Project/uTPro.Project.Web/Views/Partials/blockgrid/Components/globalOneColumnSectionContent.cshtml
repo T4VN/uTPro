@@ -69,13 +69,13 @@ background-color:var(--section-bg-color);";
 }
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/wrapper.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/wrapper.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(content.ContentType.Alias, HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/wrapper.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/wrapper.css" asp-append-version="true" />
     }
 }
 <section class="globalOneColumnSection @customClass"

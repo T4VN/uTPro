@@ -7,6 +7,8 @@
     <CompressionEnabled>true</CompressionEnabled>
     <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
     <Version>17.12.4</Version>
+    <!-- Local secrets (API keys, SMTP password): dotnet user-secrets set "key" "value". Development only; use environment variables elsewhere. -->
+    <UserSecretsId>uTPro.Project.Web</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Controllers\Api\**" />
@@ -18,6 +20,8 @@
     <!-- Opt-in to app-local ICU to ensure consistent globalization APIs across different platforms -->
     <PackageReference Include="LigerShark.WebOptimizer.Core" Version="3.0.477" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.11" />
+    <!-- Not used directly: lifts the version Umbraco brings in past CVE-2026-128145. Remove once Umbraco needs 10.0.16 or later itself. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
     <!-- Default database provider (umbracoDbDSN_ProviderName = "Npgsql2"). Remove this if switching to SQL Server / SQLite. -->
     <PackageReference Include="Our.Umbraco.PostgreSql" Version="17.6.0" />

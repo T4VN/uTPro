@@ -4,15 +4,15 @@
 
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail.css" />
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail_List.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail_List.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(Model.GetType().ToString() + "", HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail.css" />
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail_List.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/IntroductionDetail_List.css" asp-append-version="true" />
     }
 }
 <div class="container">

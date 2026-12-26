@@ -1,26 +1,21 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
+using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
+using uTPro.Common.Constants;
 
 namespace uTPro.Project.Web.Configure
 {
-    internal class CheckPolicy : ICheckPolicy
+    internal class CheckPolicy(IConfiguration configuration) : ICheckPolicy
     {
         private struct Policy
         {
             internal const bool isCheck = true;
-            internal static readonly IReadOnlyList<string> allow_domain = new List<string>()
-            {
-                "localhost",
-                "*.local",
-                "*.t4vn.com",
-                "*.utpro.dev"
-            };
             internal static readonly DateTime exp_Date = DateTime.MaxValue;
         }
 
         // Cache compiled regex patterns to avoid recompilation on every request
-        private static readonly Lazy<IReadOnlyList<Regex>> _compiledPatterns = new(() =>
-            Policy.allow_domain.Select(x => LikeExpressionToRegex(x)).ToList());
+        private static readonly ConcurrentDictionary<string, Regex> _compiledPatterns = new(StringComparer.OrdinalIgnoreCase);
 
         public string Check(HttpContext httpContext)
         {
@@ -41,9 +36,14 @@ namespace uTPro.Project.Web.Configure
 
         string? checkDomain(HttpContext httpContext)
         {
+            // No configured domains = no restriction, so a fresh install works on any host.
+            var allowedDomains = (configuration.GetSection(ConfigSettingUTPro.DomainPolicy.AllowedDomains).Get<string[]>() ?? [])
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .ToArray();
+            if (allowedDomains.Length == 0) return null;
+
             var host = httpContext.Request.Host.Host;
-            bool check = _compiledPatterns.Value.Count != 0
-                && _compiledPatterns.Value.Any(x => x.IsMatch(host));
+            bool check = allowedDomains.Any(x => _compiledPatterns.GetOrAdd(x.Trim(), LikeExpressionToRegex).IsMatch(host));
             return !check ? $"Your domain name has been blocked ({host})" : null;
         }
 

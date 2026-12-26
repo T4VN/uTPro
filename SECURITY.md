@@ -16,7 +16,7 @@ uTPro includes the following security hardening out of the box:
 - **HSTS**: Strict-Transport-Security in production (1 year, includeSubDomains)
 - **Secure Sessions**: HttpOnly, Secure, SameSite=Strict cookies
 - **Request Limits**: 128MB max upload, protection against oversized payloads
-- **Domain Policy**: Configurable domain allowlist with wildcard matching
+- **Domain Policy**: Optional domain allowlist with wildcard matching (`uTPro:DomainPolicy:AllowedDomains`, empty = any host)
 - **Data Protection**: Encryption keys with 90-day automatic rotation
 - **XSS Prevention**: HTML-encoded meta tag values in SEO output
 - **Error Pages**: noindex/nofollow to prevent search engine indexing of error pages

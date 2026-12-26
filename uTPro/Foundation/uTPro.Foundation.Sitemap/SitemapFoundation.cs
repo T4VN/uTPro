@@ -11,6 +11,7 @@ namespace uTPro.Foundation.Sitemap
     internal class SitemapFoundation : ISitemapFoundation
     {
         private const string CacheKeyPrefix = "uTPro:Sitemap:";
+        private static int _cacheVersion;
         private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(30);
 
         private static readonly XNamespace SchemaSitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
@@ -32,10 +33,14 @@ namespace uTPro.Foundation.Sitemap
             _cache = cache;
         }
 
+        /// <summary>Makes every cached sitemap unreachable; old entries simply expire.</summary>
+        internal static void InvalidateCache() => Interlocked.Increment(ref _cacheVersion);
+
         public string Generate()
         {
-            // Cache key includes the host so multi-site deployments get separate sitemaps.
-            var cacheKey = CacheKeyPrefix + (_currentSite.GetItem().Root?.Name ?? "default");
+            // Cache key includes the site root so multi-site deployments get separate sitemaps, and the
+            // version read before building so a sitemap built during a publish is not kept.
+            var cacheKey = CacheKeyPrefix + Volatile.Read(ref _cacheVersion) + ":" + (_currentSite.GetItem().Root?.Name ?? "default");
 
             if (_cache.TryGetValue(cacheKey, out string? cached) && cached != null)
             {

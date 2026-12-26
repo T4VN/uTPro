@@ -3,13 +3,13 @@
 }
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/BannerHeader.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/BannerHeader.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(Model.GetType().ToString() + "", HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/BannerHeader.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/BannerHeader.css" asp-append-version="true" />
     }
 }
 <section class="banner-header">

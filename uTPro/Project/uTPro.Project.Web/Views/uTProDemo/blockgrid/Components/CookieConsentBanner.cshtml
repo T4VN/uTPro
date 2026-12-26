@@ -4,13 +4,13 @@
 
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/CookieConsentBanner.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/CookieConsentBanner.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(Model.GetType().ToString(), HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/CookieConsentBanner.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/CookieConsentBanner.css" asp-append-version="true" />
     }
     Html.QueueStandaloneScript($"/scripts/{CurrentSite.GetItem().Root.Name}/cookie-consent-banner.js"); // Standalone: no jQuery dependency — loads independently via <script defer>
     //Html.QueueScript($"/scripts/{CurrentSite.GetItem().Root.Name}/cookie-consent-banner.js"); // Deferred: needs jQuery — appended to sequential loader chain (loads AFTER jQuery)

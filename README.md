@@ -6,7 +6,7 @@ A production-ready **Starter Kit** that accelerates website development on the *
 
 [![Umbraco 17](https://img.shields.io/badge/Umbraco-17-3544B1)](https://umbraco.com)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 [![Docs](https://img.shields.io/badge/Docs-docs.utpro.dev-f6821f)](https://docs.utpro.dev)
 
 ---
@@ -16,8 +16,8 @@ A production-ready **Starter Kit** that accelerates website development on the *
 ```bash
 git clone https://github.com/T4VN/uTPro.git
 cd uTPro
-# Configure database in appsettings.json
-dotnet run --project Project/uTPro.Project.Web/uTPro.Project.Web.csproj
+# Configure the database in uTPro/Project/uTPro.Project.Web/appsettings.json
+dotnet run --project uTPro/Project/uTPro.Project.Web/uTPro.Project.Web.csproj
 # Open /umbraco and complete the Umbraco installation
 # Import data via uSync in backoffice
 ```
@@ -31,7 +31,7 @@ dotnet run --project Project/uTPro.Project.Web/uTPro.Project.Web.csproj
 | | Feature |
 |---|---|
 | 🏗️ | Modular .NET architecture (Common / Extension / Foundation / Feature / Project) |
-| ⚡ | Output Cache, WebOptimizer, WebMarkupMin, Brotli/GZip |
+| ⚡ | Browser and sitemap caching, WebOptimizer, WebMarkupMin, Brotli/GZip |
 | 🔍 | Open Graph, JSON-LD, hreflang, canonical, sitemap.xml, robots.txt |
 | 🔒 | Security headers, HSTS, request limits, Data Protection key rotation |
 | 🌐 | Multilingual with cookie-based language memory |
@@ -69,4 +69,8 @@ Full documentation at **[docs.utpro.dev](https://docs.utpro.dev)**
 
 ---
 
-**Free and open source** — customize, extend, and innovate without limits.
+## License
+
+The source code in this repository is **free and open source** under the [MIT License](LICENSE.md) - customize and extend it freely.
+
+The starter kit also installs `uTPro.Feature.*` packages from NuGet. Each package has its own license, and most are proprietary under an End User License Agreement (EULA). Check the license on the package's NuGet page before you redistribute or modify it.
