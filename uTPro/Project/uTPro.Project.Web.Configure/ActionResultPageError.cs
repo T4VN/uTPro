@@ -23,7 +23,7 @@ namespace uTPro.Project.Web.Configure
             _currentSite = currentSite;
             _message = message;
             _title = title;
-            _titlePage = title;
+            _titlePage = titlePage ?? title;
             _statusCode = statusCode;
         }
 
