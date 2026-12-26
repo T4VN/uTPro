@@ -29,13 +29,13 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,700;0,900;1,400&display=swap"></noscript>
     @* Critical CSS inlined from file to eliminate render-blocking round-trip *@
     <style>@Html.Raw(uTPro.Extension.FileHelper.CriticalCssHelper.Get("css/uTPro/critical.css"))</style>
-    <link rel="stylesheet" href="/assets/css/blockgridlayout.css" />
-    <link rel="stylesheet" href="/css/uTPro/variables.css" />
-    <link rel="stylesheet" href="/css/uTPro/layout.css" />
-    <link rel="stylesheet" href="/css/uTPro/main.css" />
+    <link rel="stylesheet" href="/assets/css/blockgridlayout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/uTPro/variables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/uTPro/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/uTPro/main.css" asp-append-version="true" />
     @* Icon CSS loaded async — FontAwesome icons are below the fold *@
-    <link rel="stylesheet" href="/css/uTPro/icon.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/css/uTPro/icon.css"></noscript>
+    <link rel="stylesheet" href="/css/uTPro/icon.css" asp-append-version="true" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/css/uTPro/icon.css" asp-append-version="true"></noscript>
     @RenderSection("Styles", false)
     @Html.RenderSections(HtmlSectionBlockExtensions.Position.Head)
     @{
@@ -52,7 +52,7 @@
         @RenderBody()
     </main>
     <script>window.lstRenderScriptQueue = [@Html.RenderScriptQueue()];</script>
-    <script src="/scripts/uTPro/init.js" defer></script>
+    <script src="/scripts/uTPro/init.js" asp-append-version="true" defer></script>
     @RenderSection("Scripts", false)
     @Html.RenderStandaloneScripts()
     @{

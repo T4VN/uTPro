@@ -76,7 +76,7 @@
 }
 @using (Html.SetSection(CurrentSite.GetItem().Root.Name + "navHeader", HtmlSectionBlockExtensions.Position.BodyBottom))
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/navHeader.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/navHeader.css" asp-append-version="true" />
 }
 <nav class="navHeader">
     <ul>

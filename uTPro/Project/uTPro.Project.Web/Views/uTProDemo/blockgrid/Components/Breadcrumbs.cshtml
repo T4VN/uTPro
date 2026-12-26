@@ -59,13 +59,13 @@
 }
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/Breadcrumbs.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/Breadcrumbs.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(Model.GetType().ToString() + "", HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/Breadcrumbs.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/Breadcrumbs.css" asp-append-version="true" />
     }
 }
 <section class="container breadcrumbs" aria-label="breadcrumb">

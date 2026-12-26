@@ -10,6 +10,12 @@
             public const string Domain = Key + ":Url";
         }
 
+        public struct DomainPolicy
+        {
+            public const string Key = ConfigSettingUTPro.Key + ":DomainPolicy";
+            public const string AllowedDomains = Key + ":AllowedDomains";
+        }
+
         public struct ListRememberLanguage
         {
             public const string Key = ConfigSettingUTPro.Key + ":RememberLanguage";

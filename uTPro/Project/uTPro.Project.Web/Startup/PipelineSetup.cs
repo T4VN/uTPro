@@ -22,6 +22,7 @@ public static class PipelineSetup
         app.UseHttpsRedirection();
 
         app.UseStatusCodePagesWithReExecute("/error/{0}");
+        app.UseAssetCaching();
         app.UseWebOptimizer();
         app.UseStaticFilesWithCaching();
         app.UseWebMarkupMin();
@@ -58,12 +59,44 @@ public static class PipelineSetup
                         {
                             context.Response.Headers.CacheControl = "private, no-store";
                         }
-                        else if (!context.Response.Headers.ContainsKey("Cache-Control"))
+                        else if (!context.Response.Headers.ContainsKey("Cache-Control")
+                            && context.Response.ContentType?.StartsWith("text/html", StringComparison.OrdinalIgnoreCase) == true)
                         {
-                            context.Response.Headers.CacheControl =
-                                "public, max-age=120, stale-while-revalidate=60";
+                            // Never let a shared cache/CDN hand one visitor's page to another.
+                            context.Response.Headers.CacheControl = IsPersonalised(context)
+                                ? "private, no-store"
+                                : "public, max-age=120, stale-while-revalidate=60";
                         }
                     }
+                    return Task.CompletedTask;
+                });
+            }
+
+            await next();
+        });
+    }
+
+    // Signed-in visitors, content previews and responses that set cookies are per-visitor.
+    private static bool IsPersonalised(HttpContext context)
+        => context.User.Identities.Any(x => x.IsAuthenticated)
+            || context.Request.Cookies.ContainsKey(Umbraco.Cms.Core.Constants.Web.PreviewCookieName)
+            || context.Response.Headers.ContainsKey("Set-Cookie");
+
+    // Runs before WebOptimizer, which serves CSS/JS itself and never reaches the static file handler.
+    private static void UseAssetCaching(this WebApplication app)
+    {
+        app.Use(async (context, next) =>
+        {
+            var path = context.Request.Path.Value ?? string.Empty;
+            if (path.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith("/css/", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith("/scripts/", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith("/js/", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.OnStarting(() =>
+                {
+                    if (context.Response.StatusCode is 200 or 206 or 304)
+                        context.Response.Headers.CacheControl = GetAssetCacheControl(context.Request, path);
                     return Task.CompletedTask;
                 });
             }
@@ -79,15 +112,7 @@ public static class PipelineSetup
             OnPrepareResponse = ctx =>
             {
                 var path = ctx.Context.Request.Path.Value ?? string.Empty;
-                if (path.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase)
-                    || path.StartsWith("/css/", StringComparison.OrdinalIgnoreCase)
-                    || path.StartsWith("/scripts/", StringComparison.OrdinalIgnoreCase)
-                    || path.StartsWith("/js/", StringComparison.OrdinalIgnoreCase))
-                {
-                    // Versioned/fingerprinted assets: 1 year, immutable
-                    ctx.Context.Response.Headers.CacheControl = "public,max-age=31536000,immutable";
-                }
-                else if (path.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
+                if (path.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
                     || path.StartsWith("/media/", StringComparison.OrdinalIgnoreCase))
                 {
                     // CMS media uploads: 7 days cache. Files have unique GUID-based
@@ -96,6 +121,21 @@ public static class PipelineSetup
                 }
             }
         });
+    }
+
+    private static string GetAssetCacheControl(HttpRequest request, string path)
+    {
+        // Only URLs carrying a content hash (asp-append-version) may be cached forever.
+        if (request.Query.ContainsKey("v"))
+            return "public,max-age=31536000,immutable";
+
+        // Unversioned CSS/JS revalidates (cheap 304) so a deploy is visible at once.
+        if (path.EndsWith(".css", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith(".js", StringComparison.OrdinalIgnoreCase))
+            return "public,no-cache";
+
+        // Unversioned images and fonts change rarely.
+        return "public,max-age=86400,stale-while-revalidate=604800";
     }
 
     private static void ConfigureUmbracoPipeline(this WebApplication app)

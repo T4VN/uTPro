@@ -7,6 +7,8 @@
     <CompressionEnabled>true</CompressionEnabled>
     <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
     <Version>17.12.4</Version>
+    <!-- Local secrets (API keys, SMTP password): dotnet user-secrets set "key" "value". Development only; use environment variables elsewhere. -->
+    <UserSecretsId>uTPro.Project.Web</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Controllers\Api\**" />

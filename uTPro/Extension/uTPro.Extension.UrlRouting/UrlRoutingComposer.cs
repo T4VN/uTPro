@@ -58,7 +58,7 @@ public sealed class UrlRoutingComposer : IComposer
         builder.ContentFinders().Append<CategoryUrlContentFinder>();
         builder.ContentFinders().Append<CategoryLandingContentFinder>();
 
-        // Invalidate category slug cache on content publish
-        builder.AddNotificationHandler<ContentPublishedNotification, CategorySlugCacheInvalidator>();
+        // Invalidate category slug cache on any published-content change, on every server
+        builder.AddNotificationHandler<ContentCacheRefresherNotification, CategorySlugCacheInvalidator>();
     }
 }

@@ -166,15 +166,15 @@
 
 @if (Context.Request.IsBlockPreviewRequest())
 {
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/PageList.css" />
-    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/SearchResults.css" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/PageList.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/SearchResults.css" asp-append-version="true" />
 }
 else
 {
     @using (Html.SetSection(Model.GetType().ToString(), HtmlSectionBlockExtensions.Position.BodyBottom))
     {
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/PageList.css" />
-        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/SearchResults.css" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/PageList.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/@CurrentSite.GetItem().Root.Name/Components/SearchResults.css" asp-append-version="true" />
     }
 }
 

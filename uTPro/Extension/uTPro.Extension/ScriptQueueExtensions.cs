@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace uTPro.Extension;
 
@@ -61,7 +63,7 @@ public static class ScriptQueueExtensions
         if (queue == null || queue.Count == 0)
             return HtmlString.Empty;
 
-        var entries = string.Join(",", queue.Select(p => $"'{System.Web.HttpUtility.JavaScriptStringEncode(p)}'"));
+        var entries = string.Join(",", queue.Select(p => $"'{System.Web.HttpUtility.JavaScriptStringEncode(AddVersion(helper, p))}'"));
         return new HtmlString("," + entries);
     }
 
@@ -79,10 +81,18 @@ public static class ScriptQueueExtensions
         var sb = new System.Text.StringBuilder();
         foreach (var path in queue)
         {
-            var encoded = System.Web.HttpUtility.HtmlAttributeEncode(path);
+            var encoded = System.Web.HttpUtility.HtmlAttributeEncode(AddVersion(helper, path));
             sb.Append($"<script src=\"{encoded}\" defer></script>\n");
         }
         return new HtmlString(sb.ToString());
+    }
+
+    // Same content hash as asp-append-version, so queued scripts can be cached long-term safely.
+    private static string AddVersion(IHtmlHelper helper, string path)
+    {
+        var http = helper.ViewContext.HttpContext;
+        return http.RequestServices.GetService<IFileVersionProvider>()
+            ?.AddFileVersionToPath(http.Request.PathBase, path) ?? path;
     }
 
     private static HashSet<string>? GetQueue(HttpContext? http, object key, bool create)
